@@ -41,9 +41,12 @@ reinstall:
 paru:
 	time ./scripts/install-paru "$(PARU_DIR)"
 
-.PHONY: dict
+.PHONY: dict spelling
 dict:
 	./scripts/install-dict
+
+spelling:
+	./scripts/install-spelling
 
 # .PHONY: uninstall
 # uninstall:

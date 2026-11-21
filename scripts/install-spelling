@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+if command -v pacman &>/dev/null; then
+    exec sudo pacman -S --needed enchant pkgconf gcc hunspell hunspell-en_us
+elif [[ $(uname -s) == Darwin ]]; then
+    exec brew install enchant pkgconf
+else
+    echo "Supported platforms are Arch GNU/Linux and macOS." >&2
+    exit 1
+fi
