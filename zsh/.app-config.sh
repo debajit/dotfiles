@@ -35,6 +35,14 @@ export FZF_DEFAULT_OPTS="
     --color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
 
 
+# Interactive non-login shells also need NVM.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ] && ! command -v nvm &>/dev/null; then
+    . "$NVM_DIR/nvm.sh"
+fi
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+
 # Yazi
 # See https://yazi-rs.github.io/docs/quick-start
 

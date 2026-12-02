@@ -58,6 +58,10 @@ case "$OSTYPE" in
     ;;
 esac
 
+# Put NVM's default Node version on PATH for login shells.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+
 # Machine-specific login settings (e.g. workplace env vars). Not
 # tracked in this repo. Sourced last so it can override anything set
 # above.
