@@ -81,6 +81,11 @@ desc = "Pick files via Kitty's chooser"
 
 # Sorting
 [[mgr.prepend_keymap]]
+on   = "<A-a>"
+run  = "sort alphabetical --reverse=no"
+desc = "Sort alphabetically"
+
+[[mgr.prepend_keymap]]
 on   = "<A-d>"
 run  = "plugin toggle-dir-first"
 desc = "Toggle directories first"
