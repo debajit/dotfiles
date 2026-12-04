@@ -34,6 +34,10 @@ open_html = [
     { run = 'xdg-open %s1', desc = "Open in browser", for = "linux" },
 ]
 
+open_markdown = [
+    { run = 'mdd %s1', block = true, desc = "Open" },
+]
+
 open_image = [
     { run = 'feh -Zr %s', desc = "Open Image" },
 ]
@@ -77,7 +81,7 @@ prepend_rules = [
   { url = "*.{json,csv,dat}", use = [ "edit", "open_visidata", "reveal" ] },
   { mime = "application/{json,*+json}", use = [ "edit", "open_visidata", "reveal" ] },
   { url = "*.{htm,html}", use = [ "open_html" ] },
-  { url = "*.md", use = [ "edit", "open", "reveal" ] },
+  { url = "*.md", use = [ "open_markdown", "edit", "reveal" ] },
   { url = "*.markdown", use = [ "edit", "open", "reveal" ] },
   { mime = 'audio/*', use = [ 'play', 'tag', 'spectrogram', 'reveal' ] },
   { mime = "application/pdf", use = [ "open", "open_pdfcraft", "edit_pdf", "reveal" ] },
