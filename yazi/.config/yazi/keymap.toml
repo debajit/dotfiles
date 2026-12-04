@@ -82,8 +82,8 @@ desc = "Pick files via Kitty's chooser"
 # Sorting
 [[mgr.prepend_keymap]]
 on   = "<A-a>"
-run  = "sort alphabetical --reverse=no"
-desc = "Sort alphabetically"
+run  = "plugin toggle-alphabetical"
+desc = "Toggle alphabetical sort direction"
 
 [[mgr.prepend_keymap]]
 on   = "<A-d>"
