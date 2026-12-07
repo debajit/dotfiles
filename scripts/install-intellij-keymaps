@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+#
+# Symlinks the keymaps/ directory of every installed JetBrains IDE
+# (IntelliJ IDEA, PyCharm, ...) to intellij/keymaps in this repo.
+#
+# JetBrains config directories are versioned (e.g. IdeaIC2026.3), so
+# this can't be done with stow. Re-run after upgrading an IDE.
+
+set -euo pipefail
+
+src="$(cd "$(dirname "$0")/../intellij/keymaps" && pwd)"
+
+case "$(uname -s)" in
+    Darwin) base="$HOME/Library/Application Support/JetBrains" ;;
+    *)      base="${XDG_CONFIG_HOME:-$HOME/.config}/JetBrains" ;;
+esac
+
+[[ -d $base ]] || { echo "No JetBrains config found in $base"; exit 0; }
+
+for dir in "$base"/*/; do
+    dir="${dir%/}"
+    # Only real IDE config directories have an options/ subdirectory.
+    [[ -d $dir/options ]] || continue
+    dest="$dir/keymaps"
+
+    # Adopt keymaps created in the IDE before the symlink existed.
+    if [[ -d $dest && ! -L $dest ]]; then
+        for f in "$dest"/*.xml; do
+            [[ -e $f ]] || continue
+            name="$(basename "$f")"
+            if [[ ! -e $src/$name ]]; then
+                mv -v "$f" "$src/"
+            elif cmp -s "$f" "$src/$name"; then
+                rm "$f"
+            else
+                echo "Conflict: $f differs from $src/$name; resolve manually." >&2
+                exit 1
+            fi
+        done
+        rmdir "$dest"
+    fi
+
+    ln -sfnv "$src" "$dest"
+done

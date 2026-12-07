@@ -24,12 +24,17 @@
 # # Path where paru will be cloned
 # PARU_DIR := $${HOME}/tmp/Software/paru
 
-.PHONY: all reinstall paru
+.PHONY: all reinstall paru intellij
 
 # Install all files using GNU Stow
 all:
 	stow -vRt ~ */
 	mkdir -p ~/.codex && ln -sfn ~/.claude/skills ~/.codex/skills
+	$(MAKE) intellij
+
+# Link JetBrains IDE keymaps (config dirs are versioned, so not via stow)
+intellij:
+	./scripts/install-intellij-keymaps
 
 # Remove existing dotfile symlinks and recreate them from this checkout.
 reinstall:
